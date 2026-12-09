@@ -53,6 +53,9 @@
     "vitest": "^5.1.2"
   },
   "overrides": {
-    "re2js": "^2.8.7"
+    "re2js": "^2.8.7",
+    "cross-spawn": "^7.1.2",
+    "minimatch": "^11.0.12",
+    "katex": "^0.18.11"
   }
 }
