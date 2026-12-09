@@ -121,13 +121,10 @@ const Legal: React.FC = () => {
             Conformément au Règlement Général sur la Protection des Données
             (RGPD), vous disposez d'un droit d'accès, de rectification et de
             suppression de vos données. Pour exercer ces droits, contactez-moi
-            via le formulaire de contact ou à l'adresse{" "}
-            <a
-              href="mailto:70974789+Amaroke@users.noreply.github.com"
-              className="text-blue-400 hover:underline"
-            >
-              70974789+Amaroke@users.noreply.github.com
-            </a>
+            via le{" "}
+            <Link to="/contact" className="text-blue-400 hover:underline">
+              formulaire de contact
+            </Link>
             .
           </p>
         </InfoBubble>
