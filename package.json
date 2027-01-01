@@ -55,7 +55,7 @@
   "overrides": {
     "re2js": "^2.8.7",
     "cross-spawn": "^7.1.2",
-    "minimatch": "^11.0.12",
+    "minimatch": "^11.0.25",
     "katex": "^0.18.11"
   }
 }
