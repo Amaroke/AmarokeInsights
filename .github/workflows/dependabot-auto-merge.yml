@@ -3,6 +3,7 @@ name: Dependabot auto-merge
 on: pull_request
 
 permissions:
+  actions: write
   contents: write
   pull-requests: write
 
@@ -10,7 +11,7 @@ jobs:
   auto-merge:
     if: github.actor == 'dependabot[bot]'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 30
 
     steps:
       - name: Fetch metadata
@@ -18,8 +19,30 @@ jobs:
         uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
 
       - name: Enable auto-merge
+        id: auto-merge
         if: steps.metadata.outputs.update-type == 'version-update:semver-patch' || steps.metadata.outputs.update-type == 'version-update:semver-minor'
         run: gh pr merge --auto --squash "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Deploy once merged
+        if: steps.auto-merge.outcome == 'success'
+        run: |
+          for _ in $(seq 75); do
+            state=$(gh pr view "$PR_URL" --json state --jq .state || true)
+            case "$state" in
+              MERGED)
+                gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main
+                exit 0
+                ;;
+              CLOSED)
+                exit 0
+                ;;
+            esac
+            sleep 20
+          done
+          echo "::warning::Pull request not merged in time, deploy not started"
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
